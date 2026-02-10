@@ -1,5 +1,5 @@
-function page() {
-  return <div>page</div>;
-}
+import FilteredFeedPage from '@/components/content/FilteredFeedPage';
 
-export default page;
+export default function SeriesPage() {
+  return <FilteredFeedPage programType="series" />;
+}
