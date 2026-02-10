@@ -1,0 +1,27 @@
+.section {
+  flex: 1;
+  min-height: 0;
+}
+
+.titleBar {
+  margin: 0;
+  background: #2c2c2c;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.content {
+  background: #ffffff;
+  padding: 1.5rem;
+  min-height: 40vh;
+}
+
+@media (max-width: 480px) {
+  .titleBar,
+  .content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
