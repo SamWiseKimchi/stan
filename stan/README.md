@@ -34,3 +34,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Security & data validation
+
+- **Feed data:** All feed JSON is validated with Zod (`safeValidateFeedResponse`) before use; invalid shape or types are rejected.
+- **Image URLs:** Poster URLs from the feed are passed through `safeImageUrl()` before use in `<img src>`. Only `https:` and relative paths (`/...`) are allowed; `javascript:`, `data:`, `http:`, and other schemes are rejected and the placeholder image is used instead.
+- **XSS:** User and feed content is rendered as text only (no `dangerouslySetInnerHTML`). React's default escaping applies.
+- **External links:** Footer links that open in new tabs use `rel="noopener noreferrer"`.

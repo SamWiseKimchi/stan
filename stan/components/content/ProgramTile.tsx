@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { FeedEntry } from '@/lib/types';
+import { safeImageUrl } from '@/lib/safeImageUrl';
 import styles from './ProgramTile.module.css';
 
 const PLACEHOLDER_SRC = '/assets/placeholder.png';
@@ -10,7 +11,8 @@ interface ProgramTileProps {
 
 function getPosterUrl(entry: FeedEntry): string {
   const url = entry.images?.['Poster Art']?.url;
-  return url ?? PLACEHOLDER_SRC;
+  const safe = safeImageUrl(url ?? null);
+  return safe ?? PLACEHOLDER_SRC;
 }
 
 export default function ProgramTile({ entry }: ProgramTileProps) {
