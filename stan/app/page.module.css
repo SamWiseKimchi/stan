@@ -5,6 +5,17 @@
   min-height: 0;
 }
 
-.main {
-  min-height: 200px;
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .tileGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
