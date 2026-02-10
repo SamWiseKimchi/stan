@@ -1,39 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stan Web Coding Challenge
 
-## Getting Started
+A Next.js app for the Stan streaming challenge: Home, Series, and Movies pages with a shared JSON feed, filtering, and loading/error states.
 
-First, run the development server:
+## Tech stack
+
+- **Next.js 16** (App Router), **React 19**, **TypeScript**
+- **SWR** for feed fetching and caching
+- **Zod** for feed response validation
+- **Vitest** + **@testing-library/react** for tests
+- **Prettier** + **ESLint** (no third-party CSS frameworks)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The app reads the feed from `/feed/sample.json` (see `public/feed/sample.json`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script                  | Description                                   |
+| ----------------------- | --------------------------------------------- |
+| `npm run dev`           | Start dev server                              |
+| `npm run build`         | Static export to `out/`, then copy to `dist/` |
+| `npm run test`          | Run Vitest (watch)                            |
+| `npm run test -- --run` | Run Vitest once                               |
+| `npm run lint`          | ESLint                                        |
+| `npm run format`        | Prettier format                               |
+| `npm run format:check`  | Prettier check only                           |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+- **`app/`** – Routes: `page.tsx` (Home), `series/page.tsx`, `movies/page.tsx`, `layout.tsx`.
+- **`components/layout/`** – Header, Footer, ContentSection (shared shell).
+- **`components/home/`** – TileCard (Home page tiles linking to Series/Movies).
+- **`components/content/`** – FilteredFeedPage, ProgramGrid, ProgramTile, FeedState (loading/error/empty).
+- **`lib/`** – Feed and filtering logic, validation, SWR hook, safe image URL helper.
+- **`public/`** – Static assets and `feed/sample.json`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data flow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Feed** – `fetchFeed()` in `lib/feed.ts` fetches the JSON, then `safeValidateFeedResponse()` (Zod) validates shape and types. Invalid data is rejected.
+2. **Filtering** – `filterAndSortEntries()` in `lib/filter.ts`: filter by `programType` and `releaseYear >= 2010`, sort by `title`, take first 21.
+3. **SWR** – `useFilteredFeed(programType)` in `lib/useFilteredFeed.ts` fetches once (key `'feed'`), caches, and returns filtered entries for Series or Movies. Same request is shared across both pages.
+4. **UI** – FilteredFeedPage uses the hook and renders FeedState (loading/error/empty) or ProgramGrid of ProgramTiles. Poster URLs are passed through `safeImageUrl()` before use in `<img src>`.
 
-## Deploy on Vercel
+## Build output
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The deployable output is in **`dist/`** with **`index.html`** as the entry. The build script runs `next build` (static export to `out/`), then copies `out/` to `dist/` and removes `out/`. Serve `dist/` as static files.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tests
+
+Run: `npm run test`.
 
 ## Security & data validation
 
@@ -41,3 +61,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 - **Image URLs:** Poster URLs from the feed are passed through `safeImageUrl()` before use in `<img src>`. Only `https:` and relative paths (`/...`) are allowed; `javascript:`, `data:`, `http:`, and other schemes are rejected and the placeholder image is used instead.
 - **XSS:** User and feed content is rendered as text only (no `dangerouslySetInnerHTML`). React's default escaping applies.
 - **External links:** Footer links that open in new tabs use `rel="noopener noreferrer"`.
+
+## Large data & performance
+
+If the feed grows large, these optimisations can help:
+
+- **Network** – Serve the feed with gzip/brotli. If the backend supports it, request only what’s needed (e.g. filter/sort/limit on the server, or pagination) to shrink payload and parse time.
+- **Parsing & validation** – For very large JSON: use a streaming parser (e.g. streaming-json) so you don’t hold the whole string in memory and can validate or process entries as they arrive; or move fetch + parse + Zod validation to a Web Worker to keep the main thread responsive.
+- **Filtering** – Keep filtering in one pass where possible. If the full list is huge, consider a partial sort (e.g. only maintain “top 21”) instead of sorting the entire array, or run filtering in a worker. Memoize the filtered result (e.g. `useMemo` in the hook by `programType`) so re-renders don’t re-run filter/sort on the full dataset.
+- **Rendering** – Wrap `ProgramTile` in `React.memo` so tiles don’t re-render when the parent re-renders with unchanged entries. If the list grows beyond a small set (e.g. infinite scroll), use a virtual list (e.g. react-window, TanStack Virtual) so only visible items are in the DOM.
+- **Images** – Next.js `Image` already lazy-loads and uses `sizes`; add `priority` only for above-the-fold tiles. Ensure poster assets are appropriately sized so large originals aren’t fetched.
+- **Code splitting** – Lazy-load the feed-dependent UI (e.g. `dynamic()` for the Series/Movies content) so the initial bundle is smaller and feed parsing runs when the user navigates there.
+- **SWR** - prefect using SWR and server components using SWRConfig
