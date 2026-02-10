@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
+import { Raleway } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+
+const raleway = Raleway({
+  subsets: ['latin'],
+});
 
 export const metadata: Metadata = {
   title: 'DEMO Streaming',
@@ -14,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={raleway.className}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
