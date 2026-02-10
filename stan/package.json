@@ -1,5 +1,6 @@
 {
   "name": "stan",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,7 +16,8 @@
   "dependencies": {
     "next": "16.1.6",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "zod": "^3"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.1",
