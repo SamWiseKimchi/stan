@@ -15,9 +15,14 @@ interface FilteredFeedPageProps {
   programType: ProgramType;
 }
 
-export default function FilteredFeedPage({ programType }: FilteredFeedPageProps) {
+export default function FilteredFeedPage({
+  programType,
+}: FilteredFeedPageProps) {
   const { entries, error, isLoading, mutate } = useFilteredFeed(programType);
   const title = SECTION_TITLES[programType];
+
+  const finishedLoadingWithEntries =
+    !isLoading && !error && entries !== undefined;
 
   return (
     <ContentSection title={title}>
@@ -25,10 +30,10 @@ export default function FilteredFeedPage({ programType }: FilteredFeedPageProps)
       {error && (
         <FeedState status="error" error={error} onRetry={() => mutate()} />
       )}
-      {!isLoading && !error && entries !== undefined && entries.length === 0 && (
+      {finishedLoadingWithEntries && entries.length === 0 && (
         <FeedState status="empty" />
       )}
-      {!isLoading && !error && entries !== undefined && entries.length > 0 && (
+      {finishedLoadingWithEntries && entries.length > 0 && (
         <ProgramGrid entries={entries} />
       )}
     </ContentSection>

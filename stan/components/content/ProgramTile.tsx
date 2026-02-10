@@ -11,7 +11,7 @@ interface ProgramTileProps {
 
 function getPosterUrl(entry: FeedEntry): string {
   const url = entry.images?.['Poster Art']?.url;
-  const safe = safeImageUrl(url ?? null);
+  const safe = safeImageUrl(url);
   return safe ?? PLACEHOLDER_SRC;
 }
 

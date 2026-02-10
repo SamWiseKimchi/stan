@@ -6,16 +6,30 @@ describe('fetchFeed', () => {
     total: 2,
     entries: [
       {
-        title: 'Show',
+        title: 'Beep',
         programType: 'series',
-        images: { 'Poster Art': { url: 'https://example.com/a.jpg' } },
+        images: { 'Poster Art': { url: 'https://test.com/a.jpg' } },
         releaseYear: 2015,
       },
       {
-        title: 'Film',
+        title: 'Bar',
         programType: 'movie',
-        images: { 'Poster Art': { url: 'https://example.com/b.jpg' } },
+        images: { 'Poster Art': { url: 'https://test.com/b.jpg' } },
         releaseYear: 2018,
+      },
+      {
+        title: 'Foo',
+        description: 'include description',
+        programType: 'movie',
+        images: {},
+        releaseYear: 2011,
+      },
+      {
+        title: 'doopety boop',
+        description: 'include description',
+        programType: 'movie',
+        images: {},
+        releaseYear: 2009,
       },
     ],
   };
@@ -35,11 +49,13 @@ describe('fetchFeed', () => {
     });
 
     const entries = await fetchFeed({
-      feedUrl: 'https://example.com/feed.json',
+      feedUrl: 'https://test.com/feed.json',
     });
-    expect(entries).toHaveLength(2);
-    expect(entries[0].title).toBe('Show');
-    expect(entries[1].title).toBe('Film');
+    expect(entries).toHaveLength(4);
+    expect(entries[0].title).toBe('Beep');
+    expect(entries[1].title).toBe('Bar');
+    expect(entries[2].title).toBe('Foo');
+    expect(entries[3].title).toBe('doopety boop');
   });
 
   it('throws on non-ok response', async () => {
@@ -50,18 +66,21 @@ describe('fetchFeed', () => {
     });
 
     await expect(
-      fetchFeed({ feedUrl: 'https://example.com/feed.json' })
+      fetchFeed({ feedUrl: 'https://test.com/feed.json' })
     ).rejects.toThrow(/Feed request failed: 500/);
   });
 
   it('throws on invalid JSON shape', async () => {
     (globalThis.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
       ok: true,
-      json: () => Promise.resolve({ invalid: 'shape' }),
+      json: () =>
+        Promise.resolve({
+          invalid: 'this is the wrong shape, should fail validation',
+        }),
     });
 
     await expect(
-      fetchFeed({ feedUrl: 'https://example.com/feed.json' })
+      fetchFeed({ feedUrl: 'https://test.com/feed.json' })
     ).rejects.toThrow();
   });
 
@@ -71,7 +90,7 @@ describe('fetchFeed', () => {
     );
 
     await expect(
-      fetchFeed({ feedUrl: 'https://example.com/feed.json' })
+      fetchFeed({ feedUrl: 'https://test.com/feed.json' })
     ).rejects.toThrow('Network error');
   });
 });

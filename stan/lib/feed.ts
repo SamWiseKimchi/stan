@@ -10,21 +10,8 @@ export interface FetchFeedOptions {
 }
 
 /**
- * Parses and validates raw JSON into feed entries. Useful for testing or when you already have the response body.
- * @throws Error when validation fails (message includes Zod error details)
- */
-export function parseFeedResponse(data: unknown): FeedEntry[] {
-  const result = safeValidateFeedResponse(data);
-  if (result.success) {
-    return result.data.entries;
-  }
-  const message = result.error.errors.map((e) => e.message).join('; ');
-  throw new Error(`Invalid feed data: ${message}`);
-}
-
-/**
  * Fetches the feed JSON, validates it, and returns the entries array.
- * Abort and timeout are not applied here; pass a signal from the caller (e.g. a hook) to control cancellation.
+ * @throws Error when validation fails (message includes Zod error details)
  */
 export async function fetchFeed(
   options?: FetchFeedOptions
@@ -38,5 +25,10 @@ export async function fetchFeed(
   }
 
   const data: unknown = await res.json();
-  return parseFeedResponse(data);
+  const result = safeValidateFeedResponse(data);
+  if (result.success) {
+    return result.data.entries;
+  }
+  const message = result.error.errors.map((e) => e.message).join('; ');
+  throw new Error(`Invalid feed data: ${message}`);
 }

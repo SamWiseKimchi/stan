@@ -1,7 +1,8 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { filterAndSortEntries } from './filter';
 import type { FeedEntry } from './types';
 
+// provides a default image
 const makeEntry = (
   overrides: Partial<FeedEntry> &
     Pick<FeedEntry, 'title' | 'programType' | 'releaseYear'>
