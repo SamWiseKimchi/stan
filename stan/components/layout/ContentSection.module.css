@@ -5,23 +5,41 @@
 
 .titleBar {
   margin: 0;
-  background: #2c2c2c;
+  background: var(--color-bar);
   color: white;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem var(--space-md);
   font-size: 1rem;
   font-weight: 500;
 }
 
 .content {
-  background: #ffffff;
-  padding: 1.5rem;
+  background: var(--color-background);
+  padding: var(--space-md);
   min-height: 40vh;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: var(--space-sm);
+  }
 }
 
 @media (max-width: 480px) {
   .titleBar,
   .content {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+}
+
+@media (max-width: 320px) {
+  .titleBar,
+  .content {
+    padding-left: var(--space-xs);
+    padding-right: var(--space-xs);
+  }
+
+  .titleBar {
+    font-size: 0.9375rem;
   }
 }

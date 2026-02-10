@@ -1,11 +1,11 @@
 .header {
-  background: linear-gradient(180deg, #0f5e9c 0%, #0a4a75 100%);
-  padding: 1rem 1.5rem;
+  background: linear-gradient(180deg, var(--color-header) 0%, var(--color-header-dark) 100%);
+  padding: var(--space-sm) var(--space-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--space-sm);
 }
 
 .logo {
@@ -22,7 +22,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-sm);
 }
 
 .logIn {
@@ -39,11 +39,16 @@
 }
 
 .trial {
-  background: #2c2c2c;
+  background: var(--color-bar);
   color: white;
   font-size: 0.9375rem;
   font-weight: 500;
   padding: 0.5rem 1rem;
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -53,12 +58,28 @@
   background: #3a3a3a;
 }
 
+@media (max-width: 768px) {
+  .header {
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
 @media (max-width: 480px) {
   .header {
-    padding: 0.75rem 1rem;
+    padding: var(--space-xs) var(--space-sm);
   }
 
   .logo {
     font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .header {
+    padding: var(--space-xs);
+  }
+
+  .logo {
+    font-size: 1.125rem;
   }
 }

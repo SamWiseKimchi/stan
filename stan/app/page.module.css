@@ -8,14 +8,30 @@
 .tileGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem 1.5rem;
+  gap: var(--space-lg) var(--space-md);
   max-width: 800px;
   margin: 0 auto;
+  width: 100%;
+  padding: 0 var(--space-sm);
+}
+
+@media (max-width: 768px) {
+  .tileGrid {
+    gap: var(--space-md);
+  }
 }
 
 @media (max-width: 640px) {
   .tileGrid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: var(--space-md);
+    padding: 0 var(--space-sm);
+  }
+}
+
+@media (max-width: 320px) {
+  .tileGrid {
+    padding: 0 var(--space-xs);
+    gap: var(--space-sm);
   }
 }

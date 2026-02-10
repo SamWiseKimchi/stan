@@ -3,15 +3,16 @@
   position: relative;
   aspect-ratio: 2 / 3;
   max-width: 100%;
+  min-height: var(--touch-min);
   border-radius: 4px;
   overflow: hidden;
-  background: #2c2c2c;
+  background: var(--color-bar);
   color: white;
   text-decoration: none;
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--color-header, #0f5e9c);
+  outline: 2px solid var(--color-header);
   outline-offset: 2px;
 }
 
@@ -29,8 +30,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 1.5rem 1rem;
-
+  padding: var(--space-md) var(--space-sm);
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -38,10 +38,9 @@
 }
 
 .subtitle {
-  margin-top: 0.5rem;
-
+  margin-top: var(--space-xs);
   font-size: 0.9375rem;
-  color: var(--color-foreground, black);
+  color: var(--color-foreground);
   text-align: center;
 }
 
@@ -55,6 +54,13 @@
 @media (max-width: 640px) {
   .label {
     font-size: 1.25rem;
-    padding: 1rem;
+    padding: var(--space-sm);
+  }
+}
+
+@media (max-width: 320px) {
+  .label {
+    font-size: 1.125rem;
+    padding: var(--space-xs);
   }
 }
